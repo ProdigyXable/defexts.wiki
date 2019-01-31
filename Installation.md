@@ -1,8 +1,6 @@
-# Defexts
-
 ## Installing / Downloading Defexts
 
-Defexts users should download this repository.
+Defexts users should clone or otherwise download this repository
 
 ```bash
 $ git clone https://github.com/defexts/defexts my-output-folder
