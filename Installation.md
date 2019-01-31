@@ -51,13 +51,3 @@ $ ./defexts (-k | -g | --kotlin | --groovy) -d <projectname-bugId> (-s | --sourc
 ```bash
 $ ./defexts (-k | -g | --kotlin | --groovy) -d <projectname-bugId> (-t | --test)
 ```
-
-Further Sample Usage of Defexts can be viewed here:
-
-## Minimum System / Environment Requirements
-- All projects are verified to work with
-  - Maven 3.3.9
-  - Gradle 4.8
-  - JDK 1.8
-  - Git 2.7.4
-- Installation file requires Perl 5+
