@@ -14,10 +14,10 @@ We filter based on this criteria to ensure any potential bugs are rooted in some
 The current Defexts version allows modifications of sources files in the four most prominent JVM languages, Java, Scala, Kotlin, and Groovy. 
 We exclude commits which modify any file not ending in the following file extensions: `.kt, .kts, .groovy, .java. scala`.
 These correlate to the following JVM languages:
-* `Scala` - .scala
-* `Java` - .java
-* `Kotlin` - .kt, .kts
-* `Groovy` - .groovy
+* Scala - `.scala`
+* Java - `.java`
+* Kotlin - `.kt, .kts`
+* Groovy - `.groovy`
 
 ## Including Modifications for Source Files and Test Files
 
