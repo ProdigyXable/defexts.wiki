@@ -1,51 +1,19 @@
-## Installing / Downloading Defexts
-
-Defexts users should clone or otherwise download this repository
-
-```bash
-$ git clone https://github.com/defexts/defexts my-output-folder
-```
-### Linux Users / MacOS Users
-Execute the installation bash script to download Defexts' datasets locally to your environment. 
-
-```bash
-$ ./install
-```
-<!--- ### Window Users
-Window users should download / clone this repository. -->
-## Defexts Usage
-
-After download is complete, execute the "defexts" bash script contained within the '/bin' folder. Enable the 'h' switch to see a list of commands.
-
-```bash
-$ cd bin/
-$ ./defexts -h
-```
-- Show the list of projects within a particular Defexts child dataset
-```bash
-$ ./defexts (-k | -g | --kotlin | --groovy) (-a | --all-projects)
-```
-- Show the list of bugs within the Kotlin dataset
-```bash
-$ ./defexts (-k | --kotlin) (-l | --list-bugs)
-```
+The following commands are possible within Defexts.
+- Show interface help
+  - `$ python3 defexts.py (-h | --help)`
+- List every bug within a particular Defexts child dataset alongside supplemental information including bugId, patch url, and underlying build system.
+  - `$ python3 defexts.py (kotlin | groovy) (-a | --all-projects)`
+- List every unique project and the number of bugs associated to each project within the Kotlin dataset
+  - `$ python3 defexts.py kotlin (-l | --list-bugs)`
 - Show the list of bugs within the Groovy dataset
-```bash
-$ ./defexts (-g | --groovy) (-l | --list-bugs)
-```
-- Checkout the buggy version (-b) of kog-1 from the Kotlin dataset into my current directory {(-o | --out-dir) .}
-```bash
-$ ./defexts (-k | --kotlin) -c kog-1 (-b | --buggy) (-o | --out-dir) .
-```
-- Checkout the fixed version (-f) of gradle-1 from the Kotlin dataset into my current directory {(-o | --out-dir) .}
-```bash
-$ ./defexts (-k | --kotlin) -c gradle-1 (-f | --fixed) (-o | --out-dir) .
-```
-- View the the modified source file(s) (-s | --source) 'diff' between a project's buggy version and its fixed version
-```bash
-$ ./defexts (-k | -g | --kotlin | --groovy) -d <projectname-bugId> (-s | --source)
-```
-- View the the modified test file(s) (-t | --test) 'diff' between a project's buggy version and its fixed version
-```bash
-$ ./defexts (-k | -g | --kotlin | --groovy) -d <projectname-bugId> (-t | --test)
-```
+  - `$ python3 defexts.py groovy (-l | --list-bugs)`
+- Checkout the buggy version (-b) of kog-1 from the Kotlin dataset. This command extracts the project into the current working directory.
+  - `$ python3 defexts.py kotlin -c kog-1 (-b | --buggy)`
+- Checkout the fixed version (-f) of thrifty-2 from the Kotlin dataset. This command extracts the project into the current working directory.
+  - `$ python3 defexts.py kotlin -c thrifty-2 (-f | --fixed)`
+- View the diff of any modified source file(s) (-s | --source) between a bug and its fix.
+  - `$ python3 defexts.py (kotlin | groovy) -d <projectname-bugId> (-s | --source)`
+- View the diff of any modified test file(s) (-t | --test) between a bug and its fix.
+  - `$ python3 defexts.py (kotlin | groovy) -d <projectname-bugId> (-t | --test)`
+
+The above examples are executed via Python3. If you are executing with Python2, replace all instances of `python3` with `python`
