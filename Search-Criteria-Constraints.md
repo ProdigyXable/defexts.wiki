@@ -8,20 +8,33 @@ These keywords are as follows (all case insensitive): `error, fix, issue, proble
 
 Commits which did not include any of these keywords in the commit title or commit description were excluded from Defexts.
 
+## Build System Constraints
+
+All entries in Defexts currently employ the Maven build system or Gradle build system. We use these build systems simply because of our familiarity and their popularity among other developers. As needed, Defexts may include projects which support other build systems, e.g. sbt for Scala projects.
+
 ## Language-specific Files
 As part of the search process, we only include commits which modified JVM specific files.
-We filter based on this criteria to ensure any potential bugs are rooted in some JVM language, as opposed to build system errors. 
-The current Defexts version allows modifications of sources files in the four most prominent JVM languages, Java, Scala, Kotlin, and Groovy. 
-We exclude commits which modify any file not ending in the following file extensions: `.kt, .kts, .groovy, .java. scala`.
+We filter based on this criteria to ensure any potential bugs are rooted in some JVM language, as opposed to build system errors, environment misconfigurations, , or other similar problems. 
+The current Defexts version allows modifications of files in the four most prominent JVM languages, Java, Scala, Kotlin, and Groovy. 
+Defexts exclude commits which modify any file not ending in the following file extensions: `.kt, .kts, .groovy, .java. scala`.
 These correlate to the following JVM languages:
 * Scala - `.scala`
 * Java - `.java`
-* Kotlin - `.kt, .kts`
+* Kotlin - `.kt`, `.kts`
 * Groovy - `.groovy`
 
-## Including Modifications for Source Files and Test Files
+## Constraints for Source Files and Test Files
 
-## Source File Constraints
-## Test Files Constraints
-## Modified File Constraints
-## Build System Constraints
+### Source File Constraints
+Defexts enforces the following constraints on source files:
+1. Modified files must have `src/main/` in its filename (only files matching this criteria are considered source files)
+2. Source file filenames must end in one of the file extensions specified in "Language-specific Files"
+3. Source files must have <= 6 line modifications
+4. Accepted commits must modify exactly **1** source file
+
+- **Constraint (1)** follows our observations on the typical location of source files in supported build systems. This helps facilitate commits that are more likely to modify source file of the core project or one of its subprojects.
+- **Constraint (2)** helps ensure Defexts include bugs / patches directly pertaining system functionality or the testing of system functionality.
+- **Constraint (3)** attempts to exclude commits which employ other changes beyond patching a bug, such as commits which fix some bug and _also refactor some code_. We acknowledge that only a small portion of bugs do not require more than 6 lines to patch, and this constraint thus prevents complex bugs from inclusion into Defexts. As our processing methodology and processing power improves, we aim to loosen or even eliminate this constraint.
+- Similar to Constraint (3), **Constraint (4)** attempt to exclude commits which perform changes other than fixing some bug. Even more than Constraint (3), this constraint artificially limits the types of bugs possible within Defexts. Without this constraint, too much human effort and time would be needed to isolate bug patch changes from all other modifications for each potential Defexts entry. As our processing methodology improves, we similarly aim to fully eliminate this constraint.
+
+### Test Files Constraints
