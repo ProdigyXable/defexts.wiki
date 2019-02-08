@@ -23,6 +23,8 @@ These correlate to the following JVM languages:
 * Kotlin - `.kt`, `.kts`
 * Groovy - `.groovy`
 
+Though a project may be functionality composed of one language (e.g. Kotlin), its tests may be composed in another language (e.g. Scala or Groovy). Thus, the inclusion of files from the aforementioned JVM languages allows us to capture commits which modify files from different languages, so called _hybrid projects_.
+
 ## Constraints for Source Files and Test Files
 
 ### Source File Constraints
@@ -32,9 +34,22 @@ Defexts enforces the following constraints on source files:
 3. Source files must have <= 6 line modifications
 4. Accepted commits must modify exactly **1** source file
 
-- **Constraint (1)** follows our observations on the typical location of source files in supported build systems. This helps facilitate commits that are more likely to modify source file of the core project or one of its subprojects.
-- **Constraint (2)** helps ensure Defexts include bugs / patches directly pertaining system functionality or the testing of system functionality.
+- **Constraint (1)** follows our observations on the typical location of source files in supported build systems. This constraint helps ensure modified files affect system functionality.
+- **Constraint (2)** helps ensure Defexts include bugs / patches directly pertaining system functionality.
 - **Constraint (3)** attempts to exclude commits which employ other changes beyond patching a bug, such as commits which fix some bug and _also refactor some code_. We acknowledge that only a small portion of bugs do not require more than 6 lines to patch, and this constraint thus prevents complex bugs from inclusion into Defexts. As our processing methodology and processing power improves, we aim to loosen or even eliminate this constraint.
 - Similar to Constraint (3), **Constraint (4)** attempt to exclude commits which perform changes other than fixing some bug. Even more than Constraint (3), this constraint artificially limits the types of bugs possible within Defexts. Without this constraint, too much human effort and time would be needed to isolate bug patch changes from all other modifications for each potential Defexts entry. As our processing methodology improves, we similarly aim to fully eliminate this constraint.
 
 ### Test Files Constraints
+Defexts enforces the following constraints on test files:
+1. Modified files must have `src/test/` in its filename (only files matching this criteria are considered test files)
+2. Test file filenames must end in one of the file extensions specified in "Language-specific Files"
+
+> _Note we impose no limit on the number of test files modified or the number of modifications within each test file_.
+
+- **Constraint (1)** follows our observations on the typical location of test files in supported build systems. This constraint helps ensure modified files affect system test functionality.
+- **Constraint (2)** helps ensure Defexts include bugs / patches directly affecting system test functionality.
+
+### Source File Constraints vs Test File Constraints
+Optimally, we would prefer to enforce no limits on the number of modified source files or the number of modifications within each source file. We intend for Defexts to contain commits which _isolate bugs patches_ from any other form of modification to reduce the effort needed by Defexts end users. Unfortunately, we determined manually isolating every commit infeasible and have yet determined a method to automate this process, hence **Source Constraint 3** and **Source Constraint 4**. Though some filtered commits are not fully isolated, they are small in number and are human processable.
+
+Test files modifications, by contrast, can help reveal otherwise undetected bugs in projects or otherwise have no impact on existing test functionality (e.g. refactoring). Thus, we enforce fewer constraints for modified test files.
