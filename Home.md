@@ -1,5 +1,5 @@
 ## Defexts
-Defexts is a family of Java Virtual Machine (JVM) language specific datasets which contain real-world bugs within real-world projects. Bug benchmarks are critical in many software engineering topics, such as bug localization and (automated) program repair. Some bug benchmarks exist for the most popular programming languages, e.g. Defects4J for Java, but several languages lack applicable bug benchmarks. Defexts is an attempt to create and facilitate the usage of new benchmarks focused towards specific JVM languages.
+Defexts is a family of Java Virtual Machine (JVM) language specific datasets which contain real-world bugs within real-world projects. Bug benchmarks are critical in many software engineering topics, such as bug localization and (automated) program repair. Some bug benchmarks exist for the most popular programming languages but several languages lack applicable bug benchmarks. Defexts is an attempt to create and facilitate the usage of new benchmarks towards these underrepreseneted languages, notably JVM languages.
 
 With respect to its projects, Defexts currently exclusively contains:
 * public projects hosted on GitHub 
@@ -13,7 +13,7 @@ Every Defexts entry contains:
 
 ***
 
-Defexts currently contains two bug datasets, **DefextsKotlin** and **DefextsGroovy**
+Defexts currently contains three bug datasets, **DefextsKotlin**, **DefextsGroovy**, and **DefextsScala**
 
 ## DefextsKotlin
 * Focused towards the Kotlin programming language
@@ -22,6 +22,10 @@ Defexts currently contains two bug datasets, **DefextsKotlin** and **DefextsGroo
 ## DefextsGroovy
 * Focused towards the Groovy programming language
 * Contains 301 bugs from 170 distinct Groovy projects
+
+## DefextsScala
+* Focused towards the Scala programming language
+* Contains 128 bugs from 91 distinct Groovy projects
 
 ***
 
