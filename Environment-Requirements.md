@@ -1,4 +1,4 @@
-## Minimum System / Environment Requirements
+## Environment Requirements
 We used the following systems in executing Defexts:
 
   * Maven 3.3.9
