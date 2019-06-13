@@ -1,5 +1,8 @@
 ## Defexts
-Defexts is a family of Java Virtual Machine (JVM) language specific datasets which contain real-world bugs within real-world projects. Bug benchmarks are critical in many software engineering topics, such as bug localization and (automated) program repair. Some bug benchmarks exist for the most popular programming languages but several languages lack applicable bug benchmarks. Defexts is an attempt to create and facilitate the usage of new benchmarks towards these underrepreseneted languages, notably JVM languages.
+Defexts is a family of Java Virtual Machine (JVM) language specific datasets which contain real-world bugs within real-world projects.
+Bug benchmarks are **critical** in furthering software engineering research in many topics, such as bug localization, (automated) program repair, and software maintenance.
+Numerous bug benchmarks exist for the most popular programming languages (Java, C++, Python, etc) but several programming languages lack similar mature bug benchmarks.
+Defexts is an attempt to create and facilitate the usage of new benchmarks towards these underrepresented languages, notably JVM languages.
 
 With respect to its projects, Defexts currently exclusively contains:
 * public projects hosted on GitHub 
@@ -9,7 +12,7 @@ Every Defexts entry contains:
 * Two `git` branches
   * One branch corresponding to the fixed version of the project
   * One branch corresponding to the buggy version of the project
-* Supplemental project informatiion (contained in a `references.csv` file)
+* Supplemental project information (contained in a `references.csv` file)
 
 ***
 
